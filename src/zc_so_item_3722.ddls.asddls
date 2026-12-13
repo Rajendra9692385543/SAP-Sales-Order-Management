@@ -1,3 +1,4 @@
+
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Sales Order Item Projection View'
 
@@ -16,6 +17,6 @@ define view entity ZC_SO_ITEM_3722
       ItemAmount,
       CurrencyCode,
 
-      _SalesOrder,
+      _SalesOrder : redirected to parent ZC_SO_HEADER_3722,
       _Product
 }
