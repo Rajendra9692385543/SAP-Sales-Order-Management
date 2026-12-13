@@ -1,0 +1,33 @@
+
+@Metadata.layer: #CORE
+
+annotate entity ZC_SO_ITEM_3722
+    with
+{
+    @UI.lineItem: [{ position: 10, label: 'Item ID' }]
+    @UI.identification: [{ position: 10 }]
+    ItemUUID;
+
+    @UI.lineItem: [{ position: 20, label: 'Product' }]
+    @UI.identification: [{ position: 20 }]
+    ProductUUID;
+
+    @UI.lineItem: [{ position: 30, label: 'Quantity' }]
+    @UI.identification: [{ position: 30 }]
+    Quantity;
+
+    @UI.lineItem: [{ position: 40, label: 'Unit' }]
+    @UI.identification: [{ position: 40 }]
+    Unit;
+
+    @UI.lineItem: [{ position: 50, label: 'Unit Price' }]
+    @UI.identification: [{ position: 50 }]
+    UnitPrice;
+
+    @UI.lineItem: [{ position: 60, label: 'Item Amount' }]
+    @UI.identification: [{ position: 60 }]
+    ItemAmount;
+
+    @UI.lineItem: [{ position: 70, label: 'Currency' }]
+    CurrencyCode;
+}

@@ -1,0 +1,45 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+    typeName: 'Customer',
+    typeNamePlural: 'Customers',
+    title: {
+        type: #STANDARD,
+        value: 'CustomerName'
+    }
+}
+
+annotate entity ZC_SO_CUSTOMER_3722
+    with
+{
+    @UI.facet: [
+        {
+            id: 'CustomerDetails',
+            purpose: #STANDARD,
+            type: #IDENTIFICATION_REFERENCE,
+            label: 'Customer Details',
+            position: 10
+        }
+    ]
+
+    @UI.lineItem: [{ position: 10, label: 'Customer Name' }]
+    @UI.selectionField: [{ position: 10 }]
+    @UI.identification: [{ position: 10 }]
+    CustomerName;
+
+    @UI.lineItem: [{ position: 20, label: 'Email' }]
+    @UI.identification: [{ position: 20 }]
+    Email;
+
+    @UI.lineItem: [{ position: 30, label: 'Phone' }]
+    @UI.identification: [{ position: 30 }]
+    Phone;
+
+    @UI.lineItem: [{ position: 40, label: 'City' }]
+    @UI.identification: [{ position: 40 }]
+    City;
+
+    @UI.lineItem: [{ position: 50, label: 'Country' }]
+    @UI.identification: [{ position: 50 }]
+    Country;
+}

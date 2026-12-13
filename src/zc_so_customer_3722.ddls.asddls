@@ -1,6 +1,7 @@
 
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Sales Order Customer Projection View'
+@Metadata.allowExtensions: true
 
 define root view entity ZC_SO_CUSTOMER_3722
   provider contract transactional_query

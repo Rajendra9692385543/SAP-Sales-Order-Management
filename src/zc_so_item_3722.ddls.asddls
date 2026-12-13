@@ -1,6 +1,7 @@
 
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Sales Order Item Projection View'
+@Metadata.allowExtensions: true
 
 define view entity ZC_SO_ITEM_3722
   as projection on ZI_SO_ITEM_3722
