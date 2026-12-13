@@ -1,0 +1,7 @@
+@EndUserText.label: 'Sales Order Management Service Definition'
+define service ZSD_SO_SERVICE_3722 {
+  expose ZC_SO_CUSTOMER_3722 as Customers;
+  expose ZC_SO_PRODUCT_3722  as Products;
+  expose ZC_SO_HEADER_3722   as SalesOrders;
+  expose ZC_SO_ITEM_3722     as SalesOrderItems;
+}
