@@ -4,7 +4,7 @@
 
 In this exercise, Metadata Extensions are created for the Customer, Product, Sales Order Header, and Sales Order Item projection views.
 
-Metadata Extensions are used to define the user interface presentation of RAP applications through annotations. They configure list report columns, selection fields, object page sections, field labels, and identification fields for SAP Fiori Elements.
+Metadata Extensions define the user interface presentation of RAP applications through annotations. They configure list report columns, selection fields, object page sections, field labels, and identification fields for SAP Fiori Elements.
 
 ## 2. Objectives
 
@@ -20,18 +20,12 @@ Metadata Extensions are used to define the user interface presentation of RAP ap
 
 ### Step 1: Enable Metadata Extensions in Projection Views
 
-Before creating Metadata Extensions, the annotation `@Metadata.allowExtensions: true` must be added to the corresponding projection views.
+Add the following annotation below the existing `@EndUserText.label` annotation in each of the four projection views:
 
-The annotation was added to these four projection views:
-
-| Projection View | Description |
-|---|---|
-| `ZC_SO_CUSTOMER_3722` | Customer Projection View |
-| `ZC_SO_PRODUCT_3722` | Product Projection View |
-| `ZC_SO_HEADER_3722` | Sales Order Header Projection View |
-| `ZC_SO_ITEM_3722` | Sales Order Item Projection View |
-
-Add the following annotation below the existing `@EndUserText.label` annotation in each projection view:
+- `ZC_SO_CUSTOMER_3722`
+- `ZC_SO_PRODUCT_3722`
+- `ZC_SO_HEADER_3722`
+- `ZC_SO_ITEM_3722`
 
 ```abap
 @Metadata.allowExtensions: true
@@ -49,21 +43,13 @@ define root view entity ZC_SO_CUSTOMER_3722
 
 Save and activate each updated projection view.
 
-![Metadata Extensions created in Eclipse ADT](images/EX7-01-metadata-extensions.png)
-
-*All four Metadata Extension objects displayed in the Eclipse ADT package.*
-
 ![Customer Projection View with Metadata Extensions enabled](images/EX7-02-customer-projection-metadata-allow-extensions.png)
 
 *Customer Projection View showing the Metadata Extensions enablement annotation.*
 
 ### Step 2: Create Customer Metadata Extension
 
-Create a Metadata Extension by right-clicking `ZC_SO_CUSTOMER_3722` and selecting:
-
-**New → Metadata Extension**
-
-Enter the following details:
+Create a Metadata Extension by right-clicking `ZC_SO_CUSTOMER_3722` and selecting **New → Metadata Extension**.
 
 | Field | Value |
 |---|---|
@@ -73,7 +59,7 @@ Enter the following details:
 | Extended Entity | `ZC_SO_CUSTOMER_3722` |
 | Original Language | EN |
 
-Replace the generated template with the following code:
+Replace the generated template with:
 
 ```abap
 @Metadata.layer: #CORE
@@ -129,11 +115,7 @@ Save and activate the Metadata Extension.
 
 Create a Metadata Extension for `ZC_SO_PRODUCT_3722`.
 
-Navigation:
-
-**Right-click ZC_SO_PRODUCT_3722 → New → Metadata Extension**
-
-Enter:
+Navigation: **Right-click ZC_SO_PRODUCT_3722 → New → Metadata Extension**.
 
 | Field | Value |
 |---|---|
@@ -199,11 +181,7 @@ Save and activate the Metadata Extension.
 
 Create a Metadata Extension for `ZC_SO_HEADER_3722`.
 
-Navigation:
-
-**Right-click ZC_SO_HEADER_3722 → New → Metadata Extension**
-
-Enter:
+Navigation: **Right-click ZC_SO_HEADER_3722 → New → Metadata Extension**.
 
 | Field | Value |
 |---|---|
@@ -285,17 +263,11 @@ annotate entity ZC_SO_HEADER_3722
 
 Save and activate the Metadata Extension.
 
-The Header Metadata Extension configures the Order Details and Order Items sections.
-
 ### Step 5: Create Sales Order Item Metadata Extension
 
 Create a Metadata Extension for `ZC_SO_ITEM_3722`.
 
-Navigation:
-
-**Right-click ZC_SO_ITEM_3722 → New → Metadata Extension**
-
-Enter:
+Navigation: **Right-click ZC_SO_ITEM_3722 → New → Metadata Extension**.
 
 | Field | Value |
 |---|---|
@@ -347,6 +319,10 @@ Save and activate the Metadata Extension.
 ### Step 6: Verify Metadata Extension Objects
 
 Verify that all four Metadata Extension objects are available inside the Metadata Extensions folder of the development package.
+
+![All Four Metadata Extension Objects in Eclipse ADT](images/EX7-01-metadata-extensions.png)
+
+*All four Metadata Extension objects displayed in the Eclipse ADT package.*
 
 | Metadata Extension | Extended Entity |
 |---|---|
