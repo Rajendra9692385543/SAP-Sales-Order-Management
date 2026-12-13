@@ -6,7 +6,10 @@
 "ZSO_ITEM_3722"
 ],
 "ASSOCIATED":
-[],
+[
+"ZI_SO_HEADER_3722",
+"ZI_SO_PRODUCT_3722"
+],
 "BASE":
 [],
 "ANNO_REF":
