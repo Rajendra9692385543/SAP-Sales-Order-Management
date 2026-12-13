@@ -1,0 +1,14 @@
+managed implementation in class zbp_i_so_customer_3722 unique;
+strict ( 2 );
+
+define behavior for ZI_SO_CUSTOMER_3722 //alias <alias_name>
+persistent table zso_cust_3722
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) CustomerUUID;
+}

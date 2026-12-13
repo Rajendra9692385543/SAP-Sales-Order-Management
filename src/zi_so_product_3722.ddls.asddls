@@ -1,7 +1,7 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Sales Order Product Interface View'
 
-define view entity ZI_SO_PRODUCT_3722
+define root view entity ZI_SO_PRODUCT_3722
   as select from zso_prod_3722
 {
   key product_uuid as ProductUUID,

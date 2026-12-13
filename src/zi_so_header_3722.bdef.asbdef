@@ -1,0 +1,27 @@
+managed implementation in class zbp_i_so_header_3722 unique;
+strict ( 2 );
+
+define behavior for ZI_SO_HEADER_3722 //alias <alias_name>
+persistent table zso_head_3722
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) SalesOrderUUID;
+  association _Items { create; }
+}
+
+define behavior for ZI_SO_ITEM_3722 //alias <alias_name>
+persistent table zso_item_3722
+lock dependent by _SalesOrder
+authorization dependent by _SalesOrder
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) SalesOrderUUID, ItemUUID;
+  association _SalesOrder;
+}
