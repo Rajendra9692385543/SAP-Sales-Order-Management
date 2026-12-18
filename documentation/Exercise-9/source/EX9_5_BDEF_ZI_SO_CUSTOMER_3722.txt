@@ -1,0 +1,39 @@
+
+managed implementation in class zbp_i_so_customer_3722 unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_SO_CUSTOMER_3722
+persistent table zso_cust_3722
+draft table zso_cust_d_3722
+lock master
+total etag LastChangedAt
+authorization master ( instance )
+{
+    create ( authorization : global );
+    update;
+    delete;
+
+    field ( readonly, numbering : managed ) CustomerUUID;
+
+    draft action Edit;
+    draft action Activate optimized;
+    draft action Discard;
+    draft action Resume;
+      draft determine action Prepare;
+
+  mapping for zso_cust_3722
+  {
+    CustomerUUID       = customer_uuid;
+    CustomerName       = customer_name;
+    Email              = email;
+    Phone              = phone;
+    City               = city;
+    Country            = country;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

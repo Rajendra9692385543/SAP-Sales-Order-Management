@@ -1,0 +1,23 @@
+@EndUserText.label : 'Sales Order Product Table'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #ALLOWED
+@AbapCatalog.primaryKey.invertedIndividualIndex : true
+define table zso_prod_3722 {
+
+  key client            : abap.clnt not null;
+  key product_uuid      : sysuuid_x16 not null;
+  product_name          : abap.char(100);
+  description           : abap.char(255);
+  @Semantics.amount.currencyCode : 'zso_prod_3722.currency_code'
+  unit_price            : abap.curr(15,2);
+  currency_code         : abap.cuky;
+  unit                  : abap.unit(3);
+  created_by            : abp_creation_user;
+  created_at            : abp_creation_tstmpl;
+  last_changed_by       : abp_lastchange_user;
+  last_changed_at       : abp_lastchange_tstmpl;
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+
+}

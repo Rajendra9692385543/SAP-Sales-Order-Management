@@ -1,0 +1,23 @@
+@EndUserText.label : 'Customer Draft Table'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+@AbapCatalog.primaryKey.invertedIndividualIndex : true
+define table zso_cust_d_3722 {
+
+  key mandt          : mandt not null;
+  key customeruuid   : sysuuid_x16 not null;
+  customername       : abap.char(100);
+  email              : abap.char(100);
+  phone              : abap.char(20);
+  city               : abap.char(60);
+  country            : abap.char(3);
+  createdby          : abp_creation_user;
+  createdat          : abp_creation_tstmpl;
+  lastchangedby      : abp_lastchange_user;
+  lastchangedat      : abp_lastchange_tstmpl;
+  locallastchangedat : abp_locinst_lastchange_tstmpl;
+  "%admin"           : include sych_bdl_draft_admin_inc;
+
+}

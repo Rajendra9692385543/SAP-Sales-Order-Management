@@ -1,0 +1,23 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_SO_HEADER_3722
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Submit;
+  use action Approve;
+  use action Reject;
+
+  use association _Items { create; }
+}
+
+define behavior for ZC_SO_ITEM_3722
+{
+  use update;
+  use delete;
+
+  use association _SalesOrder;
+}
