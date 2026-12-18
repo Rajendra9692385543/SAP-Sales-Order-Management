@@ -1,4 +1,3 @@
-
 projection;
 strict ( 2 );
 
@@ -7,6 +6,10 @@ define behavior for ZC_SO_HEADER_3722
   use create;
   use update;
   use delete;
+
+  use action Submit;
+  use action Approve;
+  use action Reject;
 
   use association _Items { create; }
 }

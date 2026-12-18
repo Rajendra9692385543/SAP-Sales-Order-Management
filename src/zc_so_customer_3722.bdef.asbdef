@@ -1,9 +1,17 @@
 projection;
 strict ( 2 );
 
-define behavior for ZC_SO_CUSTOMER_3722 //alias <alias_name>
+use draft;
+
+define behavior for ZC_SO_CUSTOMER_3722
 {
   use create;
   use update;
   use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
 }

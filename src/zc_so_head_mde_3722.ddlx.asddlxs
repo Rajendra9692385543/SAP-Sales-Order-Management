@@ -31,7 +31,12 @@ annotate entity ZC_SO_HEADER_3722
         }
     ]
 
-    @UI.lineItem: [{ position: 10, label: 'Sales Order ID' }]
+    @UI.lineItem: [
+        { position: 10, label: 'Sales Order ID' },
+        { type: #FOR_ACTION, dataAction: 'Submit', label: 'Submit Order', position: 80 },
+        { type: #FOR_ACTION, dataAction: 'Approve', label: 'Approve Order', position: 90 },
+        { type: #FOR_ACTION, dataAction: 'Reject', label: 'Reject Order', position: 100 }
+    ]
     @UI.identification: [{ position: 10 }]
     SalesOrderUUID;
 

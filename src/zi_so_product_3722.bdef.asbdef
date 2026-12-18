@@ -1,14 +1,30 @@
+
 managed implementation in class zbp_i_so_product_3722 unique;
 strict ( 2 );
 
-define behavior for ZI_SO_PRODUCT_3722 //alias <alias_name>
+define behavior for ZI_SO_PRODUCT_3722
 persistent table zso_prod_3722
 lock master
-authorization master ( instance )
-//etag master <field_name>
+authorization master ( global, instance )
 {
   create ( authorization : global );
   update;
   delete;
-  field ( readonly ) ProductUUID;
+
+  field ( readonly, numbering : managed ) ProductUUID;
+
+  mapping for zso_prod_3722
+  {
+    ProductUUID       = product_uuid;
+    ProductName       = product_name;
+    Description       = description;
+    UnitPrice         = unit_price;
+    CurrencyCode      = currency_code;
+    Unit              = unit;
+    CreatedBy         = created_by;
+    CreatedAt         = created_at;
+    LastChangedBy     = last_changed_by;
+    LastChangedAt     = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
 }
