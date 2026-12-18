@@ -28,7 +28,7 @@ Customer Create, Read, Update, and Delete operations, along with Customer draft 
 - Resolve the Service Definition label-length warning.
 - Activate and republish the OData V4 service binding.
 - Test Customer CRUD operations and draft functionality.
-- Maintain source-code backups of all 14 relevant changed SAP objects.
+- Maintain source-code backups of all 15 relevant SAP objects.
 
 ## 3. Development Steps
 
@@ -371,7 +371,7 @@ All relevant changed SAP source objects are maintained as reference copies in th
 
 `documentation/Exercise-9/source/`
 
-A total of **14 source files** are included. These files contain the complete source code of the corresponding SAP objects, rather than only the individual lines changed during this exercise.
+A total of **15 source files** are included. These files contain the complete source code of the corresponding SAP objects, rather than only the individual lines changed during this exercise.
 
 ### 5.1 Source File Reference
 
@@ -391,8 +391,9 @@ A total of **14 source files** are included. These files contain the complete so
 | 12 | `ZSD_SO_SERVICE_3722` | SRVD | `EX9_12_SRVD_ZSD_SO_SERVICE_3722.txt` |
 | 13 | `ZC_SO_CUST_MDE_3722` | DDLX | `EX9_13_DDLX_ZC_SO_CUST_MDE_3722.txt` |
 | 14 | `ZSO_HEAD_3722` | TABL | `EX9_14_TABL_ZSO_HEAD_3722.txt` |
+| 15 | `ZBP_I_SO_PRODUCT_3722` | CLAS | `EX9_15_CLAS_ZBP_I_SO_PRODUCT_3722.txt` |
 
-**Important:** `ZBP_I_SO_PRODUCT_3722` was excluded because it was automatically generated and did not contain source changes requiring a separate backup.
+**Important:** The Product behavior pool `ZBP_I_SO_PRODUCT_3722` is included as the 15th source file for reference. Its source code is maintained separately from the Header and Customer behavior pools.
 
 ### 5.2 How to Restore or Replace SAP Object Source Code
 
@@ -441,7 +442,7 @@ After completing this exercise:
 - Customer and Product primary-key index warnings are addressed.
 - The Service Definition label-length warning is resolved.
 - The OData V4 service binding is updated and republished.
-- Complete source-code backups of the 14 relevant changed SAP objects are maintained in the Exercise-9 source folder.
+- Complete source-code backups of the 15 relevant changed SAP objects are maintained in the Exercise-9 source folder.
 
 ## 7. Summary
 
@@ -459,6 +460,6 @@ Database table primary-key index annotations were added to the Customer and Prod
 
 The Fiori Elements Preview confirmed that the custom Sales Order actions are available in the application interface.
 
-Finally, complete source-code backups of the 14 relevant changed SAP objects were organized in the Exercise-9 source directory for future reference and restoration.
+Finally, complete source-code backups of the 15 relevant changed SAP objects were organized in the Exercise-9 source directory for future reference and restoration.
 
 The complete execution and status-transition testing of the Sales Order actions will be carried out in Exercise 10.

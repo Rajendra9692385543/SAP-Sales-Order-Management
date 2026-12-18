@@ -1,5 +1,36 @@
-CLASS zbp_i_so_customer_3722 DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_so_customer_3722.
+CLASS lhc_ZI_SO_CUSTOMER_3722 DEFINITION INHERITING FROM cl_abap_behavior_handler.
+  PRIVATE SECTION.
+
+    METHODS get_instance_authorizations FOR INSTANCE AUTHORIZATION
+      keys REQUEST requested_authorizations FOR zi_so_customer_3722 RESULT result.
+
+    METHODS get_global_authorizations FOR GLOBAL AUTHORIZATION
+      REQUEST requested_authorizations FOR zi_so_customer_3722 RESULT result.
+
 ENDCLASS.
 
-CLASS zbp_i_so_customer_3722 IMPLEMENTATION.
+
+CLASS lhc_ZI_SO_CUSTOMER_3722 IMPLEMENTATION.
+
+  METHOD get_instance_authorizations.
+
+    result = VALUE #(
+      FOR key IN keys
+      (
+        %tky = key-%tky
+        %update = if_abap_behv=>auth-allowed
+        %delete = if_abap_behv=>auth-allowed
+      )
+    ).
+
+  ENDMETHOD.
+
+  METHOD get_global_authorizations.
+
+    IF requested_authorizations-%create = if_abap_behv=>mk-on.
+      result-%create = if_abap_behv=>auth-allowed.
+    ENDIF.
+
+  ENDMETHOD.
+
 ENDCLASS.
