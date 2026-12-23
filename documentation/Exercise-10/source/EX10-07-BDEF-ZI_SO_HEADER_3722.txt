@@ -1,0 +1,95 @@
+
+managed implementation in class zbp_i_so_header_3722 unique;
+
+strict ( 2 );
+
+with draft;
+
+define behavior for ZI_SO_HEADER_3722
+persistent table zso_head_3722
+draft table zso_head_d_3722
+lock master
+total etag LastChangedAt
+authorization master ( instance )
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  field ( readonly, numbering : managed ) SalesOrderUUID;
+
+  action ( features : instance ) Submit result [1] $self;
+  action ( features : instance ) Approve result [1] $self;
+  action ( features : instance ) Reject result [1] $self;
+
+  determination InitializeHeader on modify { create; }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  association _Items { create; with draft; }
+
+  mapping for zso_head_3722
+  {
+    SalesOrderUUID     = sales_order_uuid;
+    CustomerUUID       = customer_uuid;
+    OrderDate          = order_date;
+    Status             = status;
+    TotalAmount        = total_amount;
+    CurrencyCode       = currency_code;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZI_SO_ITEM_3722
+persistent table zso_item_3722
+draft table zso_item_d_3722
+lock dependent by _SalesOrder
+authorization dependent by _SalesOrder
+{
+  update;
+  delete;
+
+  field ( readonly ) SalesOrderUUID;
+  field ( readonly, numbering : managed ) ItemUUID;
+
+    determination CalculateItemDetails on modify
+  {
+    create;
+    field ProductUUID, Quantity;
+  }
+
+  side effects
+  {
+    field ProductUUID affects
+      field Unit,
+      field UnitPrice,
+      field CurrencyCode,
+      field ItemAmount;
+
+    field Quantity affects
+      field ItemAmount,
+      field _SalesOrder.TotalAmount;
+  }
+
+  association _SalesOrder { with draft; }
+
+  mapping for zso_item_3722
+  {
+    ItemUUID       = item_uuid;
+    SalesOrderUUID = sales_order_uuid;
+    ProductUUID    = product_uuid;
+    UnitPrice      = unit_price;
+    ItemAmount     = item_amount;
+    CurrencyCode   = currency_code;
+    Quantity       = quantity;
+    Unit           = unit;
+  }
+}

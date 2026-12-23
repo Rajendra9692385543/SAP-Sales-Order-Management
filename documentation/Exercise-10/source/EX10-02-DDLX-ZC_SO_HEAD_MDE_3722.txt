@@ -1,0 +1,85 @@
+
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+    typeName: 'Sales Order',
+    typeNamePlural: 'Sales Orders',
+    title: {
+        type: #STANDARD,
+        value: 'SalesOrderUUID'
+    }
+}
+
+annotate entity ZC_SO_HEADER_3722
+with
+{
+    @UI.facet: [
+        {
+            id: 'OrderDetails',
+            purpose: #STANDARD,
+            type: #IDENTIFICATION_REFERENCE,
+            label: 'Order Details',
+            position: 10
+        },
+        {
+            id: 'OrderItems',
+            purpose: #STANDARD,
+            type: #LINEITEM_REFERENCE,
+            label: 'Order Items',
+            position: 20,
+            targetElement: '_Items'
+        }
+    ]
+
+    @EndUserText.label: 'Sales Order ID'
+    @UI.lineItem: [
+        { position: 10, label: 'Sales Order ID' },
+        { type: #FOR_ACTION, dataAction: 'Submit', label: 'Submit Order', position: 80 },
+        { type: #FOR_ACTION, dataAction: 'Approve', label: 'Approve Order', position: 90 },
+        { type: #FOR_ACTION, dataAction: 'Reject', label: 'Reject Order', position: 100 }
+    ]
+    @UI.identification: [{ position: 10 }]
+    SalesOrderUUID;
+
+    @EndUserText.label: 'Customer'
+    @Consumption.valueHelpDefinition: [
+        {
+            entity: {
+                name: 'ZI_SO_CUSTOMER_3722',
+                element: 'CustomerUUID'
+            }
+        }
+    ]
+    @UI.lineItem: [{ position: 20, label: 'Customer' }]
+    @UI.selectionField: [{ position: 10 }]
+    @UI.identification: [{ position: 20 }]
+    CustomerUUID;
+
+    @EndUserText.label: 'Order Date'
+    @UI.lineItem: [{ position: 30, label: 'Order Date' }]
+    @UI.selectionField: [{ position: 20 }]
+    @UI.identification: [{ position: 30 }]
+    OrderDate;
+
+    @EndUserText.label: 'Status'
+    @UI.lineItem: [{ position: 40, label: 'Status' }]
+    @UI.selectionField: [{ position: 30 }]
+    @UI.identification: [{ position: 40 }]
+    Status;
+
+    @EndUserText.label: 'Total Amount'
+    @UI.lineItem: [{ position: 50, label: 'Total Amount' }]
+    @UI.identification: [{ position: 50 }]
+    TotalAmount;
+
+    @EndUserText.label: 'Currency'
+    @UI.lineItem: [{ position: 60, label: 'Currency' }]
+    @UI.identification: [{ position: 60 }]
+    CurrencyCode;
+
+    @UI.identification: [{ position: 70 }]
+    _Customer;
+
+    @UI.lineItem: [{ position: 70, label: 'Order Items' }]
+    _Items;
+}

@@ -1,0 +1,24 @@
+@EndUserText.label : 'Product Draft Table'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+@AbapCatalog.primaryKey.invertedIndividualIndex : true
+define table zso_prod_d_3722 {
+
+  key mandt          : mandt not null;
+  key productuuid    : sysuuid_x16 not null;
+  productname        : abap.char(100);
+  description        : abap.char(255);
+  @Semantics.amount.currencyCode : 'zso_prod_d_3722.currencycode'
+  unitprice          : abap.curr(15,2);
+  currencycode       : abap.cuky;
+  unit               : abap.unit(3);
+  createdby          : abp_creation_user;
+  createdat          : abp_creation_tstmpl;
+  lastchangedby      : abp_lastchange_user;
+  lastchangedat      : abp_lastchange_tstmpl;
+  locallastchangedat : abp_locinst_lastchange_tstmpl;
+  "%admin"           : include sych_bdl_draft_admin_inc;
+
+}
