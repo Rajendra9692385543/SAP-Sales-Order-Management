@@ -1,5 +1,8 @@
+
 projection;
 strict ( 2 );
+
+use draft;
 
 define behavior for ZC_SO_HEADER_3722
 {
@@ -11,7 +14,13 @@ define behavior for ZC_SO_HEADER_3722
   use action Approve;
   use action Reject;
 
-  use association _Items { create; }
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _Items { create; with draft; }
 }
 
 define behavior for ZC_SO_ITEM_3722
@@ -19,5 +28,8 @@ define behavior for ZC_SO_ITEM_3722
   use update;
   use delete;
 
-  use association _SalesOrder;
+
+  use association _SalesOrder { with draft; }
+
+
 }

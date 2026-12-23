@@ -1,10 +1,15 @@
 
 managed implementation in class zbp_i_so_product_3722 unique;
+
 strict ( 2 );
+
+with draft;
 
 define behavior for ZI_SO_PRODUCT_3722
 persistent table zso_prod_3722
+draft table zso_prod_d_3722
 lock master
+total etag LastChangedAt
 authorization master ( global, instance )
 {
   create ( authorization : global );
@@ -13,18 +18,24 @@ authorization master ( global, instance )
 
   field ( readonly, numbering : managed ) ProductUUID;
 
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
   mapping for zso_prod_3722
   {
-    ProductUUID       = product_uuid;
-    ProductName       = product_name;
-    Description       = description;
-    UnitPrice         = unit_price;
-    CurrencyCode      = currency_code;
-    Unit              = unit;
-    CreatedBy         = created_by;
-    CreatedAt         = created_at;
-    LastChangedBy     = last_changed_by;
-    LastChangedAt     = last_changed_at;
+    ProductUUID        = product_uuid;
+    ProductName        = product_name;
+    Description        = description;
+    UnitPrice          = unit_price;
+    CurrencyCode       = currency_code;
+    Unit               = unit;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
     LocalLastChangedAt = local_last_changed_at;
   }
 }

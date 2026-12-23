@@ -11,7 +11,7 @@
 }
 
 annotate entity ZC_SO_HEADER_3722
-    with
+with
 {
     @UI.facet: [
         {
@@ -31,6 +31,7 @@ annotate entity ZC_SO_HEADER_3722
         }
     ]
 
+    @EndUserText.label: 'Sales Order ID'
     @UI.lineItem: [
         { position: 10, label: 'Sales Order ID' },
         { type: #FOR_ACTION, dataAction: 'Submit', label: 'Submit Order', position: 80 },
@@ -40,25 +41,38 @@ annotate entity ZC_SO_HEADER_3722
     @UI.identification: [{ position: 10 }]
     SalesOrderUUID;
 
+    @EndUserText.label: 'Customer'
+    @Consumption.valueHelpDefinition: [
+        {
+            entity: {
+                name: 'ZI_SO_CUSTOMER_3722',
+                element: 'CustomerUUID'
+            }
+        }
+    ]
     @UI.lineItem: [{ position: 20, label: 'Customer' }]
     @UI.selectionField: [{ position: 10 }]
     @UI.identification: [{ position: 20 }]
     CustomerUUID;
 
+    @EndUserText.label: 'Order Date'
     @UI.lineItem: [{ position: 30, label: 'Order Date' }]
     @UI.selectionField: [{ position: 20 }]
     @UI.identification: [{ position: 30 }]
     OrderDate;
 
+    @EndUserText.label: 'Status'
     @UI.lineItem: [{ position: 40, label: 'Status' }]
     @UI.selectionField: [{ position: 30 }]
     @UI.identification: [{ position: 40 }]
     Status;
 
+    @EndUserText.label: 'Total Amount'
     @UI.lineItem: [{ position: 50, label: 'Total Amount' }]
     @UI.identification: [{ position: 50 }]
     TotalAmount;
 
+    @EndUserText.label: 'Currency'
     @UI.lineItem: [{ position: 60, label: 'Currency' }]
     @UI.identification: [{ position: 60 }]
     CurrencyCode;

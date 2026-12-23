@@ -1,3 +1,4 @@
+
 @Metadata.layer: #CORE
 
 @UI.headerInfo: {
@@ -10,7 +11,7 @@
 }
 
 annotate entity ZC_SO_PRODUCT_3722
-    with
+with
 {
     @UI.facet: [
         {
@@ -22,23 +23,28 @@ annotate entity ZC_SO_PRODUCT_3722
         }
     ]
 
+    @EndUserText.label: 'Product Name'
     @UI.lineItem: [{ position: 10, label: 'Product Name' }]
     @UI.selectionField: [{ position: 10 }]
     @UI.identification: [{ position: 10 }]
     ProductName;
 
+    @EndUserText.label: 'Description'
     @UI.lineItem: [{ position: 20, label: 'Description' }]
     @UI.identification: [{ position: 20 }]
     Description;
 
+    @EndUserText.label: 'Unit Price'
     @UI.lineItem: [{ position: 30, label: 'Unit Price' }]
     @UI.identification: [{ position: 30 }]
     UnitPrice;
 
+    @EndUserText.label: 'Currency'
     @UI.lineItem: [{ position: 40, label: 'Currency' }]
     @UI.identification: [{ position: 40 }]
     CurrencyCode;
 
+    @EndUserText.label: 'Unit'
     @UI.lineItem: [{ position: 50, label: 'Unit' }]
     @UI.identification: [{ position: 50 }]
     Unit;
